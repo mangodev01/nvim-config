@@ -32,4 +32,27 @@ cmp.setup({
     },
 })
 
+vim.api.nvim_create_autocmd("User", {
+	pattern = "TSUpdate",
+	callback = function()
+		require("nvim-treesitter.parsers").yi = {
+			install_info = {
+				path = "~/proj/vimyi",
+				files = { "src/parser.c" },
+			},
+		}
+	end,
+})
+
+vim.filetype.add({
+	extension = { yi = "vimyi" },
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "vimyi",
+	callback = function()
+		pcall(vim.treesitter.start)
+	end,
+})
+
 print()

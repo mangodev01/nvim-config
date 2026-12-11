@@ -1,10 +1,17 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
-		run = ":TSUpdate"
+		branch = "main",
+		build = ":TSUpdate"
 	},
 	{
-		"nvim-treesitter/playground",
+		"ellisonleao/glow.nvim"
+	},
+	{ 
+		'RaafatTurki/hex.nvim',
+		config = function()
+			require("hex").setup()
+		end
 	},
 	{
 		"mbbill/undotree"
@@ -47,14 +54,14 @@ return {
 	},
 	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
 	{ "gelguy/wilder.nvim" },
-	-- {
-		-- "cordx56/rustowl",
-		-- dependencies = { "neovim/nvim-lspconfig" },
-		-- config = function()
-			-- local lspconfig = require("lspconfig")
-			-- lspconfig.rustowl.setup({})
-		-- end,
-	-- },
+	--{
+	--	"cordx56/rustowl",
+	--	dependencies = { "neovim/nvim-lspconfig" },
+	--	config = function()
+	--		local lspconfig = require("lspconfig")
+	--		lspconfig.rustowl.setup({})
+	--	end,
+	--},
 	{
 		"ThePrimeagen/vim-be-good"
 	},
@@ -76,6 +83,9 @@ return {
 			end)
 			vim.keymap.set('n', '<leader>ps', function()
 				builtin.grep_string({ search = vim.fn.input("") })
+			end)
+			vim.keymap.set('n', '<leader>s', function()
+				builtin.grep_string({ search = "" })
 			end)
 		end,
 	},
